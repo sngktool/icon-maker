@@ -3,62 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
   <title>FrameLab</title>
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="FrameLab">
+  <meta property="og:description" content="画像をフレーム付きアイコンにできます。PC・スマートフォン対応。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sngktool.github.io/icon-maker/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
-
-  <div class="app-card">
-
-    <header>
+  <div class="app-shell">
+    <header class="site-header">
       <h1>FrameLab</h1>
-      <p class="description">画像をフレーム付きアイコンにできます</p>
+      <p class="brand-tagline">CREATE YOUR ICON</p>
     </header>
 
     <div id="lineGuide" class="line-guide" style="display:none;">
       <div class="line-guide-content">
-        <div class="line-guide-title">
-        🌐 LINEから開いています
-        </div>
-
-        <div class="line-guide-text">
-          LINE内ブラウザでは、作成した画像の保存が正常に動作しない場合があります。<br>
-          画面の右下(または右上)にある「︙」メニューから標準ブラウザで開いてください。<br>
+        <div class="line-guide-title">⚠️ LINE内ブラウザでは利用できません</div>
+        <p class="line-guide-intro">FrameLabを利用するには、標準ブラウザで開き直してください。</p>
+        <div class="line-guide-action">標準ブラウザで開く方法</div>
+        <ol class="line-guide-steps">
+          <li>画面右下の「︙」メニューをタップ</li>
+          <li>「ブラウザで開く」または「デフォルトのブラウザで開く」を選択</li>
+          <li>標準ブラウザで開いたら、画像とフレームを選んで作成・保存</li>
+        </ol>
+        <div class="line-guide-copy">
+          <p class="line-guide-copy-title">「ブラウザで開く」が見つからない場合</p>
+          <p class="line-guide-copy-text">下のURLをコピーして、標準ブラウザのアドレス欄に貼り付けて開いてください。</p>
+          <div class="line-guide-url-row">
+            <input id="lineGuideUrl" class="line-guide-url" type="text" value="https://sngktool.github.io/icon-maker/" readonly aria-label="FrameLabのURL">
+            <button id="lineGuideCopy" class="line-guide-copy-button" type="button">URLをコピー</button>
+          </div>
+          <p id="lineGuideCopyStatus" class="line-guide-copy-status" aria-live="polite" hidden></p>
         </div>
       </div>
     </div>
-    
-    <section class="notice">
-      <h2>ご利用にあたって</h2>
+
+    <section class="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title">ご利用にあたって</h2>
       <p>
         ・PC/スマートフォンどちらからでも利用できます。<br>
-        ・選択した画像はサーバに保存されません。
+        ・選んだ画像は端末内で処理され、外部に送信されません。
       </p>
     </section>
 
     <main>
-      <!-- Image Selection -->
-      <label><span class="step-badge">1</span> 画像を選択</label>
-      <input type="file" id="imageInput" accept="image/*">
+      <section class="tool-section">
+        <label for="imageInput"><span class="step-badge">1</span> 画像を選択</label>
+        <input type="file" id="imageInput" accept="image/*">
+      </section>
 
-      <!-- Frame Selection -->
-      <label><span class="step-badge">2</span> フレームを選択</label>
-      <select id="frameSelect">
-        <option value="">選択してください</option>
-      </select>
+      <section class="tool-section frame-section">
+        <label><span class="step-badge">2</span> フレームを選択</label>
+        <div id="frameOptions" class="frame-options" aria-live="polite"></div>
+        <select id="frameSelect" class="visually-hidden" tabindex="-1" aria-hidden="true">
+          <option value="">未選択</option>
+        </select>
+      </section>
 
-      <!-- Canvas -->
-      <canvas id="canvas"></canvas>
+      <div class="preview-wrap">
+        <p id="selectedFrameName" class="selected-frame-name" hidden aria-live="polite"></p>
+        <canvas id="canvas" aria-label="画像プレビュー"></canvas>
+      </div>
 
-      <!-- Save & Reset -->
       <div class="button-row">
-        <button id="saveBtn" class="btn-save">保存</button>
-        <button id="resetBtn" class="btn-reset">リセット</button>
+        <button id="resetBtn" class="btn-reset" type="button">リセット</button>
+        <button id="saveBtn" class="btn-save" type="button">保存</button>
       </div>
     </main>
-
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>
